@@ -1,0 +1,21 @@
+local TORSO_ID = 72823735643524
+
+game.Players.PlayerAdded:Connect(function(player)
+    player.CharacterAdded:Connect(function(character)
+        -- Wait for the character to fully load
+        local humanoid = character:WaitForChild("Humanoid")
+        
+        -- Apply the Torso description
+        local description = humanoid:GetAppliedDescription()
+        description.Torso = TORSO_ID
+        
+        -- Wrap in pcall to prevent errors if the ID is invalid or moderated
+        local success, err = pcall(function()
+            humanoid:ApplyDescription(description)
+        end)
+        
+        if not success then
+            warn("Could not apply Torso ID: " .. tostring(err))
+        end
+    end)
+end)
